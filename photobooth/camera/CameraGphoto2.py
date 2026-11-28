@@ -47,6 +47,7 @@ class CameraGphoto2(CameraInterface):
         config.get_child_by_name('imageformat').set_value(self._imageformat)
         config.get_child_by_name('imageformatsd').set_value(self._imageformat)
         # config.get_child_by_name('autopoweroff').set_value(self._autopoweroff)
+        config.get_child_by_name('whitebalance').set_value(self._whitebalance)
         self._cap.set_config(config)
         self._cap.exit(self._ctxt)
 
@@ -84,6 +85,12 @@ class CameraGphoto2(CameraInterface):
         # logging.info('autopoweroff: {}'.format(self._autopoweroff))
         # if int(self._autopoweroff) > 0:
         #     autopoweroff.set_value('0')
+
+        whitebalance = config.get_child_by_name('whitebalance')
+        self._whitebalance = whitebalance.get_value()
+        logging.info('whitebalance: {}'.format(self._whitebalance))
+        if self._whitebalance.lower() != 'tungsten':
+            whitebalance.set_value('Tungsten')
 
         # apply configuration and print current config
         self._cap.set_config(config)

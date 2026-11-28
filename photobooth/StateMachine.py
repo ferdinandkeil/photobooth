@@ -285,8 +285,8 @@ class ErrorState(State):
                 context.state = IdleState()
             else:
                 context.state = TeardownState(TeardownEvent.WELCOME)
-        else:
-            raise TypeError('Unknown Event type "{}"'.format(event))
+        #else:
+        #    raise TypeError('Unknown Event type "{}"'.format(event))
 
 
 class TeardownState(State):
@@ -308,8 +308,8 @@ class TeardownState(State):
                 context.state = WelcomeState()
             else:
                 raise ValueError('Unknown GuiEvent "{}"'.format(event.name))
-        else:
-            raise TypeError('Unknown Event type "{}"'.format(event))
+        #else:
+        #    raise TypeError('Unknown Event type "{}"'.format(event))
 
 
 class WelcomeState(State):
@@ -323,8 +323,8 @@ class WelcomeState(State):
                 context.state = TeardownState(TeardownEvent.EXIT)
             else:
                 raise ValueError('Unknown GuiEvent "{}"'.format(event.name))
-        else:
-            raise TypeError('Unknown Event type "{}"'.format(event))
+        #else:
+        #    raise TypeError('Unknown Event type "{}"'.format(event))
 
 
 class StartupState(State):
@@ -334,8 +334,8 @@ class StartupState(State):
         if isinstance(event, CameraEvent) and event.name == 'ready':
             context.is_running = True
             context.state = IdleState()
-        else:
-            raise TypeError('Unknown Event type "{}"'.format(event))
+        #else:
+        #    raise TypeError('Unknown Event type "{}"'.format(event))
 
 
 class IdleState(State):
@@ -345,8 +345,8 @@ class IdleState(State):
         if ((isinstance(event, GuiEvent) or isinstance(event, GpioEvent)) and
            event.name == 'trigger'):
             context.state = GreeterState()
-        else:
-            raise TypeError('Unknown Event type "{}"'.format(event))
+        #else:
+        #    raise TypeError('Unknown Event type "{}"'.format(event))
 
 
 class GreeterState(State):
@@ -356,8 +356,8 @@ class GreeterState(State):
         if ((isinstance(event, GuiEvent) or isinstance(event, GpioEvent)) and
            event.name == 'countdown'):
             context.state = CountdownState(1)
-        else:
-            raise TypeError('Unknown Event type "{}"'.format(event))
+        #else:
+        #    raise TypeError('Unknown Event type "{}"'.format(event))
 
 
 class CountdownState(State):
@@ -379,8 +379,8 @@ class CountdownState(State):
             pass
         elif isinstance(event, GuiEvent) and event.name == 'capture':
             context.state = CaptureState(self.num_picture)
-        else:
-            raise TypeError('Unknown Event type "{}"'.format(event))
+        #else:
+        #    raise TypeError('Unknown Event type "{}"'.format(event))
 
 
 class CaptureState(State):
@@ -402,8 +402,8 @@ class CaptureState(State):
             context.state = CountdownState(self.num_picture + 1)
         elif isinstance(event, CameraEvent) and event.name == 'assemble':
             context.state = AssembleState()
-        else:
-            raise TypeError('Unknown Event type "{}"'.format(event))
+        #else:
+        #    raise TypeError('Unknown Event type "{}"'.format(event))
 
 
 class AssembleState(State):
@@ -412,8 +412,8 @@ class AssembleState(State):
 
         if isinstance(event, CameraEvent) and event.name == 'review':
             context.state = ReviewState(event.picture)
-        else:
-            raise TypeError('Unknown Event type "{}"'.format(event))
+        #else:
+        #    raise TypeError('Unknown Event type "{}"'.format(event))
 
 
 class ReviewState(State):
@@ -432,8 +432,8 @@ class ReviewState(State):
 
         if isinstance(event, GuiEvent) and event.name == 'postprocess':
             context.state = PostprocessState()
-        else:
-            raise TypeError('Unknown Event type "{}"'.format(event))
+        #else:
+        #    raise TypeError('Unknown Event type "{}"'.format(event))
 
 
 class PostprocessState(State):
@@ -446,8 +446,8 @@ class PostprocessState(State):
         elif ((isinstance(event, GuiEvent) or isinstance(event, GpioEvent)) and
            event.name == 'print'):
             context.state = PrintingState()
-        else:
-            raise TypeError('Unknown Event type "{}"'.format(event))
+        #else:
+        #    raise TypeError('Unknown Event type "{}"'.format(event))
 
 class PrintingState(State):
 
@@ -456,5 +456,5 @@ class PrintingState(State):
         if ((isinstance(event, GuiEvent) or isinstance(event, GpioEvent)) and
            event.name == 'idle'):
             context.state = IdleState()
-        else:
-            raise TypeError('Unknown Event type "{}"'.format(event))
+        #else:
+        #    raise TypeError('Unknown Event type "{}"'.format(event))

@@ -223,7 +223,8 @@ class PyQt5Gui(GuiSkeleton):
     def showPostprocess(self, state):
 
         tasks = self._postprocess.get(self._picture)
-        tasks[0].action = lambda: self._comm.send(Workers.MASTER, GuiEvent('print')) # XXX ugly hack
+        if len(tasks) > 1:
+            tasks[0].action = lambda: self._comm.send(Workers.MASTER, GuiEvent('print')) # XXX ugly hack
         postproc_t = self._cfg.getInt('Photobooth', 'postprocess_time')
 
         Frames.PostprocessMessage(

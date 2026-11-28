@@ -34,6 +34,7 @@ class Gpio:
 
         self._is_trigger = False
         self._is_enabled = config.getBool('Gpio', 'enable')
+        self._is_printing = config.getBool('Printer', 'enable')
 
         self.initGpio(config)
 
@@ -117,7 +118,8 @@ class Gpio:
 
     def print(self):
 
-        self._comm.send(Workers.MASTER, StateMachine.GpioEvent('print'))
+        if self._is_printing:
+            self._comm.send(Workers.MASTER, StateMachine.GpioEvent('print'))
 
     def startover(self):
 
@@ -158,7 +160,8 @@ class Gpio:
     def showPostprocess(self):
 
         self._gpio.lampOn(self._startover)
-        self._gpio.lampOn(self._print)
+        if self._is_printing:
+            self._gpio.lampOn(self._print)
 
     def showPrinting(self):
 
